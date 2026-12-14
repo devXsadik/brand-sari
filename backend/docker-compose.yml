@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: resham-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: resham
+      POSTGRES_PASSWORD: resham
+      POSTGRES_DB: resham
+    ports:
+      - "54330:5432"
+    volumes:
+      - resham-db:/var/lib/postgresql/data
+volumes:
+  resham-db:

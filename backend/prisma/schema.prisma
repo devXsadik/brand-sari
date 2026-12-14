@@ -1,0 +1,243 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum ProductType {
+  SAREE
+  LEHENGA
+  BLOUSE
+  JEWELLERY
+  ACCESSORY
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  SSLCOMMERZ
+  COD
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  phone        String?
+  passwordHash String
+  role         Role           @default(CUSTOMER)
+  addresses    Address[]
+  cartItems    CartItem[]
+  wishlist     WishlistItem[]
+  orders       Order[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String?
+  name      String
+  phone     String
+  line1     String
+  area      String?
+  district  String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  type          ProductType    @default(SAREE)
+  categoryId    String?
+  category      Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  fabric        String?
+  description   String
+  price         Int // BDT, whole taka
+  comparePrice  Int?
+  stock         Int            @default(0)
+  colors        String[]
+  cardColor     String?
+  images        String[]
+  cutoutImage   String?
+  hangerImage   String?
+  fabricTexture String?
+  tags          String[]
+  isBridal      Boolean        @default(false)
+  published     Boolean        @default(true)
+  sortOrder     Int            @default(0)
+  lookItems     LookItem[]
+  stories       Story[]
+  cartItems     CartItem[]
+  wishlistItems WishlistItem[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([type, published])
+  @@index([categoryId])
+}
+
+model Look {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  modelImage  String
+  description String?
+  sortOrder   Int        @default(0)
+  items       LookItem[]
+  createdAt   DateTime   @default(now())
+}
+
+model LookItem {
+  id        String  @id @default(cuid())
+  lookId    String
+  look      Look    @relation(fields: [lookId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  position  Int     @default(0)
+
+  @@unique([lookId, productId])
+}
+
+model Story {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String?
+  fabricLabel String?
+  description String?
+  mediaUrl    String
+  mediaType   MediaType @default(IMAGE)
+  posterUrl   String?
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+}
+
+model MuseMedia {
+  id        String    @id @default(cuid())
+  type      MediaType
+  url       String
+  posterUrl String?
+  alt       String?
+  column    Int       @default(0) // 0 = main film, 1 = left column, 2 = right column
+  sortOrder Int       @default(0)
+}
+
+model WeaveOffer {
+  id              String  @id @default(cuid())
+  requiredCount   Int     @default(3)
+  discountPercent Int     @default(10)
+  active          Boolean @default(true)
+}
+
+model MarqueeItem {
+  id        String @id @default(cuid())
+  label     String
+  text      String
+  sortOrder Int    @default(0)
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  bundleId  String? // groups weave/look bundles
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId, bundleId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName  String
+  phone         String
+  email         String?
+  address       String
+  district      String
+  items         Json
+  subtotal      Int
+  discount      Int           @default(0)
+  deliveryFee   Int
+  total         Int
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(UNPAID)
+  status        OrderStatus   @default(PENDING)
+  tranId        String?       @unique
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model BridalRequest {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  weddingDate DateTime?
+  budget      String?
+  message     String?
+  handled     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
