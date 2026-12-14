@@ -7,6 +7,7 @@ import rateLimit from 'express-rate-limit';
 import { env, isProd } from './config/env';
 import routes from './routes';
 import { errorHandler, notFound } from './middlewares/error';
+import { requireClientHeader } from './middlewares/auth';
 
 export function createApp() {
   const app = express();
@@ -22,6 +23,7 @@ export function createApp() {
   app.use(
     '/api/v1',
     rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }),
+    requireClientHeader,
     routes,
   );
 

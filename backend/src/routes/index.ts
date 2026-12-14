@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import catalogRoutes from './catalog.routes';
 import leadRoutes from './lead.routes';
+import authRoutes from './auth.routes';
+import shopRoutes from './shop.routes';
 
 const router = Router();
 
@@ -10,7 +12,8 @@ router.get('/health', (_req, res) => {
 
 router.use('/', catalogRoutes);
 router.use('/', leadRoutes);
-// Phase 3: auth, cart, wishlist, orders, payments
+router.use('/', authRoutes);
+router.use('/', shopRoutes); // cart, wishlist, orders, payments
 // Phase 4: admin
 
 export default router;

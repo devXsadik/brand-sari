@@ -117,3 +117,57 @@ export async function getProductFacets() {
     { key: 'tag:zari', label: 'Zari & Brocade', count: zari },
   ];
 }
+
+/** Up to 8 pieces that sit next to this one: same category first, then same type. */
+export async function getRelatedProducts(slug: string) {
+  const p = await prisma.product.findFirst({
+    where: { slug, published: true },
+    select: { id: true, type: true, categoryId: true },
+  });
+  if (!p) return null;
+  const sameCategory = p.categoryId
+    ? await prisma.product.findMany({
+        where: { published: true, categoryId: p.categoryId, id: { not: p.id }, type: p.type },
+        select: productSelect,
+        orderBy: { sortOrder: 'asc' },
+        take: 8,
+      })
+    : [];
+  if (sameCategory.length >= 8) return sameCategory;
+  const more = await prisma.product.findMany({
+    where: { published: true, type: p.type, id: { notIn: [p.id, ...sameCategory.map((x) => x.id)] } },
+    select: productSelect,
+    orderBy: { sortOrder: 'asc' },
+    take: 8 - sameCategory.length,
+  });
+  return [...sameCategory, ...more];
+}
+
+/** Options and counts for the /shop filter panel. */
+export async function getShopFilters() {
+  const products = await prisma.product.findMany({
+    where: { published: true },
+    select: { fabric: true, colors: true, price: true, type: true, isBridal: true, category: { select: { slug: true, name: true } } },
+  });
+  const tally = (keys: (string | null | undefined)[]) => {
+    const m = new Map<string, number>();
+    keys.forEach((k) => k && m.set(k, (m.get(k) ?? 0) + 1));
+    return [...m.entries()].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+  };
+  const categories = new Map<string, { slug: string; name: string; count: number }>();
+  products.forEach((p) => {
+    if (!p.category) return;
+    const c = categories.get(p.category.slug) ?? { ...p.category, count: 0 };
+    c.count += 1;
+    categories.set(p.category.slug, c);
+  });
+  const prices = products.map((p) => p.price);
+  return {
+    categories: [...categories.values()],
+    types: tally(products.map((p) => p.type)),
+    fabrics: tally(products.map((p) => p.fabric)),
+    colors: tally(products.flatMap((p) => p.colors)),
+    bridal: products.filter((p) => p.isBridal).length,
+    price: { min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0 },
+  };
+}

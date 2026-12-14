@@ -52,6 +52,7 @@ model User {
   phone        String?
   passwordHash String
   role         Role           @default(CUSTOMER)
+  tokenVersion Int            @default(0) // bump to revoke every refresh token
   addresses    Address[]
   cartItems    CartItem[]
   wishlist     WishlistItem[]
@@ -183,7 +184,7 @@ model CartItem {
   productId String
   product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
   quantity  Int      @default(1)
-  bundleId  String? // groups weave/look bundles
+  bundleId  String   @default("") // groups weave/look bundles; "" = single (NULLs would defeat the unique index)
   createdAt DateTime @default(now())
 
   @@unique([userId, productId, bundleId])
@@ -202,14 +203,17 @@ model WishlistItem {
 
 model Order {
   id            String        @id @default(cuid())
+  orderNo       String        @unique // human-friendly, e.g. RS-7K2Q9M
+  accessKey     String        @default(cuid()) // lets a guest open their own order page
   userId        String?
   user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   customerName  String
   phone         String
   email         String?
   address       String
+  area          String?
   district      String
-  items         Json
+  items         Json // priced snapshot written by the server
   subtotal      Int
   discount      Int           @default(0)
   deliveryFee   Int
@@ -218,11 +222,15 @@ model Order {
   paymentStatus PaymentStatus @default(UNPAID)
   status        OrderStatus   @default(PENDING)
   tranId        String?       @unique
+  valId         String? // SSLCommerz validation id
+  paidAt        DateTime?
+  stockDeducted Boolean       @default(false)
   notes         String?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
   @@index([status])
+  @@index([userId])
 }
 
 model BridalRequest {

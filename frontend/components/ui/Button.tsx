@@ -18,7 +18,7 @@ const sizes: Record<Size, string> = {
   md: 'h-12 pl-6 pr-2 text-sm gap-3',
   lg: 'h-14 pl-7 pr-2 text-[15px] gap-4',
 };
-const plain: Record<Size, string> = { sm: 'h-9 px-4 text-[13px]', md: 'h-12 px-6 text-sm', lg: 'h-14 px-8 text-[15px]' };
+const plain: Record<Size, string> = { sm: 'h-9 gap-1.5 px-4 text-[13px]', md: 'h-12 gap-2 px-6 text-sm', lg: 'h-14 gap-2.5 px-8 text-[15px]' };
 
 interface Common {
   variant?: Variant;

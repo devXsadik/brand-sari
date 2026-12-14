@@ -21,11 +21,20 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   } else if (err instanceof ZodError) {
     status = 400;
     message = 'Validation failed';
-    details = err.flatten().fieldErrors;
+    // keyed by dotted path so nested fields (customer.phone) map straight onto form inputs
+    const fields: Record<string, string[]> = {};
+    for (const issue of err.issues) {
+      const key = issue.path.join('.') || '_';
+      (fields[key] ??= []).push(issue.message);
+    }
+    details = fields;
   } else if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
       status = 409;
       message = 'Resource already exists';
+    } else if (err.code === 'P2034') {
+      status = 409;
+      message = 'Someone else just ordered the same piece. Please try again.';
     } else if (err.code === 'P2025') {
       status = 404;
       message = 'Resource not found';

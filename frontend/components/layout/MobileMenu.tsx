@@ -73,6 +73,17 @@ export function MobileMenu({ onNavigate }: { onNavigate: (id: string) => boolean
               </motion.li>
             ))}
           </motion.ul>
+          <div className="flex flex-wrap gap-2 px-6 pb-6">
+            {[
+              ['Shop all', '/shop'],
+              ['Wishlist', '/wishlist'],
+              ['Account', '/account'],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gold hover:text-maroon-deep">
+                {label}
+              </Link>
+            ))}
+          </div>
           <div className="px-6 pb-[calc(var(--marquee-h)+28px)] text-sm text-white/60">
             <p className="font-accent italic text-gold">Visit the store</p>
             <p>House 12, Road 7, Dhanmondi, Dhaka · 11am – 9pm</p>

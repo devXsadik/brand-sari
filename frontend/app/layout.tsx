@@ -6,6 +6,7 @@ import { PillNavbar } from '@/components/layout/PillNavbar';
 import { Marquee } from '@/components/layout/Marquee';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/layout/CartDrawer';
+import { WishlistDrawer } from '@/components/layout/WishlistDrawer';
 import { CurtainIntro } from '@/components/intro/CurtainIntro';
 import { INTRO_KEY } from '@/lib/constants';
 import { Toaster } from '@/components/ui/Toast';
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <Marquee />
           <CartDrawer />
+          <WishlistDrawer />
           <Toaster />
         </Providers>
       </body>

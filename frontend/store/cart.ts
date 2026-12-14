@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Product } from '@/types';
+import type { LineInput, Product, ServerCartLine } from '@/types';
 
 export interface CartLine {
   key: string; // productId[:bundleId]
@@ -19,12 +19,16 @@ export interface CartLine {
 interface CartState {
   lines: CartLine[];
   open: boolean;
+  /** user id this bag belongs to; null = guest bag (merged into the account at sign-in) */
+  ownerId: string | null;
   add: (p: Product, opts?: { qty?: number; bundleId?: string }) => void;
   addMany: (ps: Product[], bundleId?: string) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
   setOpen: (open: boolean) => void;
+  /** replace with the server's copy (fresh prices and names) */
+  hydrate: (lines: ServerCartLine[], ownerId: string | null) => void;
 }
 
 const toLine = (p: Product, qty: number, bundleId?: string): CartLine => ({
@@ -50,6 +54,7 @@ export const useCart = create<CartState>()(
     (set) => ({
       lines: [],
       open: false,
+      ownerId: null,
       add: (p, { qty = 1, bundleId } = {}) => set((s) => ({ lines: merge(s.lines, toLine(p, qty, bundleId)) })),
       addMany: (ps, bundleId) =>
         set((s) => ({ lines: ps.reduce((acc, p) => merge(acc, toLine(p, 1, bundleId)), s.lines) })),
@@ -60,14 +65,42 @@ export const useCart = create<CartState>()(
       remove: (key) => set((s) => ({ lines: s.lines.filter((l) => l.key !== key) })),
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
+      hydrate: (server, ownerId) =>
+        set({
+          ownerId,
+          lines: server.map((l) => ({
+            key: l.bundleId ? `${l.productId}:${l.bundleId}` : l.productId,
+            productId: l.productId,
+            slug: l.slug,
+            name: l.name,
+            price: l.price,
+            image: l.image,
+            type: l.type,
+            qty: l.qty,
+            bundleId: l.bundleId,
+          })),
+        }),
     }),
     {
       name: 'resham-cart',
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ lines: s.lines }),
+      partialize: (s) => ({ lines: s.lines, ownerId: s.ownerId }),
     },
   ),
 );
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.qty, 0);
 export const cartSubtotal = (lines: CartLine[]) => lines.reduce((n, l) => n + l.qty * l.price, 0);
+
+export const toLineInputs = (lines: CartLine[]): LineInput[] =>
+  lines.map((l) => ({ productId: l.productId, quantity: l.qty, bundleId: l.bundleId }));
+
+/** Lines grouped by bundle id ('' = single pieces, listed last). */
+export function groupLines(lines: CartLine[]) {
+  const groups = new Map<string, CartLine[]>();
+  lines.forEach((l) => {
+    const k = l.bundleId ?? '';
+    groups.set(k, [...(groups.get(k) ?? []), l]);
+  });
+  return [...groups.entries()].sort(([a], [b]) => (a === '' ? 1 : b === '' ? -1 : 0));
+}

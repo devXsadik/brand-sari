@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Heart, Menu, ShoppingBag } from 'lucide-react';
+import { Heart, Menu, ShoppingBag, UserRound } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { NAV_LINKS, SECTION_IDS } from '@/lib/nav';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -11,6 +11,7 @@ import { useMounted } from '@/hooks/useMounted';
 import { useCart, cartCount } from '@/store/cart';
 import { useWishlist } from '@/store/wishlist';
 import { useUi } from '@/store/ui';
+import { useAuth } from '@/store/auth';
 import { lenisRef } from '@/lib/lenis';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/Badge';
@@ -36,6 +37,8 @@ export function PillNavbar() {
   const lines = useCart((s) => s.lines);
   const setCartOpen = useCart((s) => s.setOpen);
   const wishCount = useWishlist((s) => s.items.length);
+  const setWishOpen = useWishlist((s) => s.setOpen);
+  const user = useAuth((s) => s.user);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
 
   const onLink = (e: MouseEvent, id: string) => {
@@ -85,13 +88,32 @@ export function PillNavbar() {
 
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
             <Link
-              href="/wishlist"
+              href="/account"
+              aria-label={user ? `Your account, ${user.name}` : 'Sign in'}
+              className="relative hidden h-10 w-10 place-items-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white sm:grid"
+            >
+              {mounted && user ? (
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-gold font-heading text-[11px] font-bold text-maroon-deep">
+                  {user.name
+                    .split(' ')
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase()}
+                </span>
+              ) : (
+                <UserRound className="h-[19px] w-[19px]" strokeWidth={1.8} />
+              )}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setWishOpen(true)}
               aria-label={`Wishlist, ${wished} items`}
               className="relative hidden h-10 w-10 place-items-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white sm:grid"
             >
               <Heart className="h-[19px] w-[19px]" strokeWidth={1.8} />
               <Badge count={wished} />
-            </Link>
+            </button>
             <button
               type="button"
               data-bag-icon

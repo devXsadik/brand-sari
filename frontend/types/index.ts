@@ -88,6 +88,11 @@ export interface WeaveOffer {
 }
 
 export interface ProductQuery {
+  fabric?: string;
+  color?: string;
+  q?: string;
+  minPrice?: number;
+  maxPrice?: number;
   category?: string;
   type?: ProductType;
   tag?: string;
@@ -120,4 +125,134 @@ export interface BridalRequestInput {
   weddingDate?: string;
   budget?: BridalBudget;
   message?: string;
+}
+
+/* ------------------------------------------------------------------ phase 3 */
+
+export interface ProductDetail extends Product {
+  lookItems: { look: { id: string; name: string; slug: string; items: LookItem[] } }[];
+}
+
+export interface FilterOption {
+  value: string;
+  count: number;
+}
+
+export interface ShopFilters {
+  categories: { slug: string; name: string; count: number }[];
+  types: FilterOption[];
+  fabrics: FilterOption[];
+  colors: FilterOption[];
+  bridal: number;
+  price: { min: number; max: number };
+}
+
+export type Role = 'CUSTOMER' | 'ADMIN';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: Role;
+  createdAt: string;
+}
+
+export interface Address {
+  id: string;
+  label: string | null;
+  name: string;
+  phone: string;
+  line1: string;
+  area: string | null;
+  district: string;
+  isDefault: boolean;
+}
+
+export type AddressInput = Omit<Address, 'id' | 'label' | 'area' | 'isDefault'> & { label?: string; area?: string; isDefault?: boolean };
+
+export interface LineInput {
+  productId: string;
+  quantity: number;
+  bundleId?: string;
+}
+
+export interface PricedLine {
+  productId: string;
+  slug: string;
+  name: string;
+  image: string;
+  type: ProductType;
+  fabric: string | null;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+  bundleId: string;
+}
+
+export interface Quote {
+  lines: PricedLine[];
+  subtotal: number;
+  discount: number;
+  deliveryFee: number | null;
+  total: number;
+  bundles: { bundleId: string; kind: 'weave' | 'look'; valid: boolean; discount: number; note?: string }[];
+  unavailable: string[];
+  stockIssues: { productId: string; name: string; requested: number; available: number }[];
+}
+
+export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+export type PaymentMethod = 'SSLCOMMERZ' | 'COD';
+export type PaymentStatus = 'UNPAID' | 'PAID' | 'FAILED' | 'REFUNDED';
+
+export interface Order {
+  id: string;
+  orderNo: string;
+  accessKey?: string;
+  customerName: string;
+  phone: string;
+  email: string | null;
+  address: string;
+  area: string | null;
+  district: string;
+  items: PricedLine[];
+  subtotal: number;
+  discount: number;
+  deliveryFee: number;
+  total: number;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  status: OrderStatus;
+  paidAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CheckoutInput {
+  customer: { name: string; phone: string; email?: string; address: string; area?: string; district: string; notes?: string };
+  items: LineInput[];
+  paymentMethod: PaymentMethod;
+  expectedTotal?: number;
+}
+
+/** Cart line as the server returns it. */
+export interface ServerCartLine {
+  id: string;
+  productId: string;
+  slug: string;
+  name: string;
+  price: number;
+  image: string;
+  type: ProductType;
+  stock: number;
+  qty: number;
+  bundleId?: string;
+}
+
+export interface WishLine {
+  productId: string;
+  slug: string;
+  name: string;
+  price: number;
+  image: string;
 }

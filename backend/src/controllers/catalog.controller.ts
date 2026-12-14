@@ -51,3 +51,13 @@ export const getMarquee = asyncHandler(async (_req, res) => {
 export const getWeaveOffer = asyncHandler(async (_req, res) => {
   ok(res, await content.getActiveWeaveOffer());
 });
+
+export const getRelated = asyncHandler(async (req, res) => {
+  const related = await products.getRelatedProducts(req.params.slug);
+  if (!related) throw ApiError.notFound('Saree not found');
+  ok(res, related);
+});
+
+export const getShopFilters = asyncHandler(async (_req, res) => {
+  ok(res, await products.getShopFilters());
+});
