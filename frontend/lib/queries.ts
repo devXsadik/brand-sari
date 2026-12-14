@@ -19,6 +19,7 @@ export const qk = {
 
 export const useLooks = () => useQuery({ queryKey: qk.looks, queryFn: fetchers.looks });
 export const useMarquee = () => useQuery({ queryKey: qk.marquee, queryFn: fetchers.marquee });
+export const useTestimonials = () => useQuery({ queryKey: ['testimonials'], queryFn: fetchers.testimonials });
 export const useFacets = () => useQuery({ queryKey: qk.facets, queryFn: fetchers.facets });
 export const useStories = () => useQuery({ queryKey: qk.stories, queryFn: fetchers.stories });
 export const useMuse = () => useQuery({ queryKey: qk.muse, queryFn: fetchers.muse });

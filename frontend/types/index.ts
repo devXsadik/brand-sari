@@ -256,3 +256,10 @@ export interface WishLine {
   price: number;
   image: string;
 }
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  detail: string | null;
+}

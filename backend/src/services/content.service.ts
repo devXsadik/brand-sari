@@ -28,6 +28,9 @@ export async function getMuse() {
   };
 }
 
+export const listTestimonials = () =>
+  prisma.testimonial.findMany({ where: { active: true }, orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }], select: { id: true, quote: true, name: true, detail: true } });
+
 export const listMarquee = () => prisma.marqueeItem.findMany({ orderBy: { sortOrder: 'asc' } });
 
 export const getActiveWeaveOffer = () => prisma.weaveOffer.findFirst({ where: { active: true } });

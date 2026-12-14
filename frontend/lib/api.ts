@@ -21,8 +21,7 @@ import type {
   Story,
   User,
   WeaveOffer,
-  WishLine,
-} from '@/types';
+  WishLine, Testimonial } from '@/types';
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 
@@ -88,6 +87,7 @@ export const fetchers = {
   stories: async () => (await get<Story[]>('/stories')).data,
   muse: async () => (await get<MuseData>('/muse')).data,
   marquee: async () => (await get<MarqueeItem[]>('/marquee')).data,
+  testimonials: async () => (await get<Testimonial[]>('/testimonials')).data,
   weaveOffer: async () => (await get<WeaveOffer | null>('/weave-offer')).data,
 
   me: async () => (await get<User>('/auth/me')).data,

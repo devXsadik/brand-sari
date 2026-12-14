@@ -61,3 +61,7 @@ export const getRelated = asyncHandler(async (req, res) => {
 export const getShopFilters = asyncHandler(async (_req, res) => {
   ok(res, await products.getShopFilters());
 });
+
+export const getTestimonials = asyncHandler(async (_req, res) => {
+  ok(res, await content.listTestimonials());
+});

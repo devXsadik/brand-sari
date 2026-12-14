@@ -21,6 +21,7 @@ export default async function HomePage() {
   await Promise.all([
     qc.prefetchQuery({ queryKey: ['looks'], queryFn: fetchers.looks }),
     qc.prefetchQuery({ queryKey: ['marquee'], queryFn: fetchers.marquee }),
+    qc.prefetchQuery({ queryKey: ['testimonials'], queryFn: fetchers.testimonials }),
     qc.prefetchQuery({ queryKey: ['facets'], queryFn: fetchers.facets }),
     qc.prefetchQuery({ queryKey: ['stories'], queryFn: fetchers.stories }),
     qc.prefetchQuery({ queryKey: ['muse'], queryFn: fetchers.muse }),

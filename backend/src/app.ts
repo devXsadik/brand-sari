@@ -8,6 +8,7 @@ import { env, isProd } from './config/env';
 import routes from './routes';
 import { errorHandler, notFound } from './middlewares/error';
 import { requireClientHeader } from './middlewares/auth';
+import { UPLOAD_DIR } from './services/upload.service';
 
 export function createApp() {
   const app = express();
@@ -26,6 +27,9 @@ export function createApp() {
     requireClientHeader,
     routes,
   );
+
+  // local uploads (dev fallback when Cloudinary is not configured)
+  app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d', immutable: true, fallthrough: false }));
 
   app.get('/', (_req, res) => {
     res.json({ success: true, data: { name: 'RESHAM API', version: 'v1' }, message: 'OK' });

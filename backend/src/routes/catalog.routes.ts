@@ -16,6 +16,7 @@ router.get('/looks/:slug', validate({ params: slugParamSchema }), c.getLook);
 router.get('/stories', c.getStories);
 router.get('/muse', c.getMuse);
 router.get('/marquee', c.getMarquee);
+router.get('/testimonials', c.getTestimonials);
 router.get('/weave-offer', c.getWeaveOffer);
 
 export default router;

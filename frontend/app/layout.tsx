@@ -10,6 +10,7 @@ import { WishlistDrawer } from '@/components/layout/WishlistDrawer';
 import { CurtainIntro } from '@/components/intro/CurtainIntro';
 import { INTRO_KEY } from '@/lib/constants';
 import { Toaster } from '@/components/ui/Toast';
+import { StoreOnly } from '@/components/layout/StoreOnly';
 
 const heading = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-heading', display: 'swap' });
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -49,11 +50,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
             Skip to content
           </a>
-          <CurtainIntro />
-          <Announcement />
-          <PillNavbar />
+          <StoreOnly>
+            <CurtainIntro />
+            <Announcement />
+            <PillNavbar />
+          </StoreOnly>
           <main id="main">{children}</main>
-          <Footer />
+          <StoreOnly>
+            <Footer />
+          </StoreOnly>
           <CartDrawer />
           <WishlistDrawer />
           <Toaster />

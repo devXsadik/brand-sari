@@ -249,3 +249,14 @@ model NewsletterSubscriber {
   email     String   @unique
   createdAt DateTime @default(now())
 }
+
+/// Customer quotes for the home page "Kind words" section, edited in the admin.
+model Testimonial {
+  id        String   @id @default(cuid())
+  quote     String
+  name      String
+  detail    String? // e.g. "Bride · Kesar Gold, Benarasi"
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

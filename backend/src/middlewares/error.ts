@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import { ZodError } from 'zod';
+import { MulterError } from 'multer';
 import { ApiError } from '../utils/ApiError';
 import { isProd } from '../config/env';
 
@@ -28,10 +29,15 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
       (fields[key] ??= []).push(issue.message);
     }
     details = fields;
+  } else if (err instanceof MulterError) {
+    status = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+    message = err.code === 'LIMIT_FILE_SIZE' ? 'That file is too large (60 MB max)' : 'Upload failed: send one file in the "file" field';
   } else if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
       status = 409;
-      message = 'Resource already exists';
+      const fields = ([] as string[]).concat((err.meta?.target as string[] | string | undefined) ?? []);
+      message = fields.length ? `That ${fields.join(', ')} is already used` : 'Resource already exists';
+      if (fields.length) details = Object.fromEntries(fields.map((f) => [f, ['Already used']]));
     } else if (err.code === 'P2034') {
       status = 409;
       message = 'Someone else just ordered the same piece. Please try again.';

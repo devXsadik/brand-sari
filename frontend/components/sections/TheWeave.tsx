@@ -24,7 +24,8 @@ export function TheWeave() {
   const { data: silks = [] } = useWeaveSilks();
   const { data: offer } = useWeaveOffer();
   const required = offer?.requiredCount ?? 3;
-  const percent = offer?.active === false ? 0 : (offer?.discountPercent ?? 10);
+  // null = the offer is switched off in the admin; undefined = still loading
+  const percent = offer === null || offer?.active === false ? 0 : (offer?.discountPercent ?? 10);
 
   const [slots, setSlots] = useState<(string | null)[]>([null, null, null]);
   const [cursor, setCursor] = useState(0); // which slot the next swatch replaces
@@ -105,7 +106,7 @@ export function TheWeave() {
     <section ref={section} id="the-weave" aria-labelledby="weave-title" className="relative overflow-clip pt-20 sm:pt-28">
       <div className="container-x text-center">
         <p className="font-accent text-lg italic text-crimson">
-          Any {required === 3 ? 'three' : required} silks, {percent}% off
+          Any {required === 3 ? 'three' : required} silks, {percent ? `${percent}% off` : 'woven as one'}
         </p>
         <SectionHeading id="weave-title" lead="Three silks," accent="one weave." className="mt-2" />
       </div>
@@ -221,7 +222,7 @@ export function TheWeave() {
 function PriceBlock({ original, total, complete, percent, missing }: { original: number; total: number; complete: boolean; percent: number; missing: number }) {
   return (
     <div aria-live="polite">
-      <p className="text-sm text-muted">{complete ? `${percent}% off the weave` : `Pick ${missing} more to unlock ${percent}% off`}</p>
+      <p className="text-sm text-muted">{!percent ? (complete ? 'Your weave' : `Pick ${missing} more`) : complete ? `${percent}% off the weave` : `Pick ${missing} more to unlock ${percent}% off`}</p>
       <p className="mt-1 font-heading text-lg tabular-nums text-muted">
         <s className={cn(!complete && 'no-underline opacity-0')}>{formatBDT(original)}</s>
       </p>

@@ -65,4 +65,27 @@ New backend env vars: `API_URL` (public API origin, used for payment callbacks),
 
 There is no photo shoot yet, so the seed points every image at `frontend/app/media/[kind]` —
 a route that draws on-brand SVG illustrations (models, folded sarees, hangers, fabric tiles,
-jewellery, editorial photos). The Phase 4 admin will replace them with Cloudinary uploads.
+jewellery, editorial photos). Replace them with real photos from the admin (below).
+
+## Admin (`/admin`)
+
+Sign in at `/account` with the seeded admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`), then open `/admin`.
+Customer accounts see "no admin access"; the API refuses them too (403).
+
+| Screen | What it does |
+| --- | --- |
+| Dashboard | Revenue, orders today, pending orders, low stock, revenue for 14 days, top products for 90 days |
+| Orders | Filter by status, payment, method; search by order no, name, phone or email. Detail view sets the status and (optionally) emails the customer. Cancelling puts stock back; confirming an order that has not taken stock takes it; delivering a cash order marks it paid. |
+| Customers · Bridal requests | Accounts with order count and spend · consultation requests, mark handled |
+| Products | Full editor: gallery (drag to reorder), model cut-out, hanger image, fabric texture, card colour with a live Pick-a-Silk card preview, publish and bridal switches |
+| Categories · Looks | Looks: add pieces, drag (or use the arrows) to order them |
+| Stories · The Muse · Testimonials · Announcements | Home page content. **Testimonials** feed the "Kind words" section; the seed adds three placeholder quotes: replace them with real customer words. |
+| Weave & settings | Weave size and discount (checkout prices weaves with these), newsletter sign-ups |
+
+**Photo checks:** each image slot knows the shape and size the site needs (`frontend/lib/media-spec.ts`, matching the photoshoot brief). An upload that is the wrong shape, too small, or a cut-out without a transparent background shows a warning; it still uploads.
+
+**Uploads:** with `CLOUDINARY_*` set, files go to Cloudinary (folder `resham`). Without them (development only) they are saved in `backend/uploads` and served at `API_URL/uploads/…`. Images up to 10 MB; video (MP4, WebM, MOV) up to 60 MB.
+
+Admin API (`/api/v1/admin`, signed-in ADMIN only): `GET /stats` · `POST /upload` · `GET /orders`, `GET /orders/:id`, `PATCH /orders/:id/status` · `GET /customers` · CRUD `/products`, `/looks`, `/categories`, `/stories`, `/muse`, `/marquee`, `/testimonials` · `GET`/`PUT /weave-offer` · `GET /bridal-requests`, `PATCH /bridal-requests/:id` · `GET /subscribers`. Public: `GET /testimonials`.
+
+> Running `npm run db:seed` again wipes and recreates the catalogue, looks, stories and testimonials, including anything edited in the admin.

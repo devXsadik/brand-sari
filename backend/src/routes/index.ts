@@ -3,6 +3,7 @@ import catalogRoutes from './catalog.routes';
 import leadRoutes from './lead.routes';
 import authRoutes from './auth.routes';
 import shopRoutes from './shop.routes';
+import adminRoutes from './admin.routes';
 
 const router = Router();
 
@@ -14,6 +15,6 @@ router.use('/', catalogRoutes);
 router.use('/', leadRoutes);
 router.use('/', authRoutes);
 router.use('/', shopRoutes); // cart, wishlist, orders, payments
-// Phase 4: admin
+router.use('/admin', adminRoutes); // auth + ADMIN role
 
 export default router;

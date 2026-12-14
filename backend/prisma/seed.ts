@@ -229,6 +229,7 @@ async function main() {
     prisma.category.deleteMany(),
     prisma.museMedia.deleteMany(),
     prisma.marqueeItem.deleteMany(),
+    prisma.testimonial.deleteMany(),
     prisma.weaveOffer.deleteMany(),
   ]);
 
@@ -372,6 +373,14 @@ async function main() {
   }
 
   await prisma.marqueeItem.createMany({ data: marquee.map((m, i) => ({ ...m, sortOrder: i })) });
+  // PLACEHOLDER quotes so the home page is not empty: replace them with real customer words in /admin/testimonials
+  await prisma.testimonial.createMany({
+    data: [
+      { quote: 'My grandmother cried when she touched the border. She said it felt like the Benarasi she wore at her own wedding.', name: 'Nusrat', detail: 'Bride · Kesar Gold, Benarasi' },
+      { quote: 'They draped me for the holud, the wedding and the bou-bhat. Three looks, one fitting, not one pin out of place.', name: 'Tasnim', detail: 'Bride · Lal Benarasi' },
+      { quote: 'The Jamdani is lighter than anything I own and somehow it looks better every time I wear it.', name: 'Farzana', detail: 'Monsoon Teal, Jamdani' },
+    ].map((t, i) => ({ ...t, sortOrder: i })),
+  });
   await prisma.weaveOffer.create({ data: { requiredCount: 3, discountPercent: 10, active: true } });
 
   const email = process.env.ADMIN_EMAIL ?? 'admin@resham.test';
