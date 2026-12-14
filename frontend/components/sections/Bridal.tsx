@@ -55,7 +55,7 @@ export function Bridal() {
               <p className="mb-5 flex items-center gap-2 font-heading text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">
                 <Gem className="h-3.5 w-3.5" aria-hidden /> Bridal · Benarasi
               </p>
-              <h2 id="bridal-title" className="text-h2 font-semibold text-white/95">
+              <h2 id="bridal-title" className="text-h2 font-medium text-white/95">
                 Heirloom silks for the day that{' '}
                 <span className="bg-[linear-gradient(100deg,#f6dc8b_0%,#e9b949_40%,#fff1c1_55%,#c9932e_100%)] bg-clip-text font-accent font-medium italic text-transparent">
                   matters.

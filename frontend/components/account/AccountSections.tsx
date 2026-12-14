@@ -54,7 +54,7 @@ export function OrdersSection() {
             <div className="min-w-0 flex-1">
               <p className="font-mono text-sm font-semibold tracking-wider">{o.orderNo}</p>
               <p className="text-sm text-muted">
-                {dateFmt.format(new Date(o.createdAt))} · {o.items.reduce((n, i) => n + i.quantity, 0)} pieces
+                {dateFmt.format(new Date(o.createdAt))} · {pieceCount(o.items)} {pieceCount(o.items) === 1 ? 'piece' : 'pieces'}
               </p>
             </div>
             <div className="hidden text-right sm:block">
@@ -205,3 +205,5 @@ export function ProfileSection({ user }: { user: User }) {
     </form>
   );
 }
+
+const pieceCount = (items: { quantity: number }[]) => items.reduce((n, i) => n + i.quantity, 0);

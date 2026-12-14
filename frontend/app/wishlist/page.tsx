@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Your wishlist', robots: { index: fal
 export default function WishlistPage() {
   return (
     <div className="container-x pb-32 pt-28 sm:pt-32">
-      <h1 className="mb-8 font-heading text-h2 font-semibold tracking-tight">
+      <h1 className="mb-8 font-serif text-h2 font-medium">
         Saved <span className="text-accent-grad">silks.</span>
       </h1>
       <WishGrid />

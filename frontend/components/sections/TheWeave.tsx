@@ -181,11 +181,11 @@ export function TheWeave() {
       </div>
 
       {/* heritage band */}
-      <div data-heritage className="relative mb-16 overflow-hidden bg-maroon-grad py-8 text-white sm:py-12" aria-hidden>
-        <div data-heritage-a className="whitespace-nowrap font-display text-[clamp(64px,13vw,220px)] uppercase leading-[0.9] tracking-tight">
+      <div data-heritage className="relative mb-16 overflow-hidden bg-maroon-deep py-10 text-[#f6ecdc] sm:py-14" aria-hidden>
+        <div data-heritage-a className="whitespace-nowrap font-serif text-[clamp(52px,9vw,160px)] font-medium uppercase leading-[0.95] tracking-[0.08em]">
           Woven with heritage <span className="text-gold">◆</span> Woven with heritage <span className="text-gold">◆</span>
         </div>
-        <div data-heritage-b className="whitespace-nowrap font-accent text-[clamp(40px,7vw,120px)] italic leading-none text-gold/90">
+        <div data-heritage-b className="whitespace-nowrap font-serif text-[clamp(34px,5.4vw,92px)] italic leading-none text-gold/90">
           one saree at a time · one saree at a time · one saree at a time ·
         </div>
       </div>
@@ -231,7 +231,7 @@ function PriceBlock({ original, total, complete, percent, missing }: { original:
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -14 }}
-          className="font-heading text-[clamp(40px,4vw,56px)] font-semibold leading-none tracking-tight tabular-nums"
+          className="font-serif text-[clamp(44px,4.4vw,64px)] font-medium leading-none tabular-nums text-ink"
         >
           {formatBDT(total)}
         </motion.p>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Your order', robots: { index: false,
 export default function OrderPage({ params }: { params: { id: string } }) {
   return (
     <div className="container-x pb-32 pt-28 sm:pt-32">
-      <h1 className="mb-8 font-heading text-h2 font-semibold tracking-tight">
+      <h1 className="mb-8 font-serif text-h2 font-medium">
         Your <span className="text-accent-grad">order.</span>
       </h1>
       <Suspense>

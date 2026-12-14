@@ -1,17 +1,22 @@
 import Link from 'next/link';
-import { Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export function Logo({ className, tagline = true }: { className?: string; tagline?: boolean }) {
+/** Serif wordmark. tone="light" for dark grounds (footer, menus), "dark" for ivory. */
+export function Logo({ className, tagline = true, tone = 'light' }: { className?: string; tagline?: boolean; tone?: 'light' | 'dark' }) {
   return (
-    <Link href="/" aria-label="RESHAM home" className={cn('group flex items-center gap-2.5 text-white', className)}>
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-gold/15 ring-1 ring-gold/40 transition-transform duration-500 ease-silk group-hover:rotate-[-8deg]">
-        <Crown className="h-[18px] w-[18px] text-gold" strokeWidth={1.8} aria-hidden />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-heading text-[17px] font-bold tracking-[0.18em]">RESHAM</span>
-        {tagline && <span className="mt-1 font-accent text-[10px] italic tracking-wide text-gold/90">handwoven silks · Dhaka</span>}
-      </span>
+    <Link
+      href="/"
+      aria-label="RESHAM home"
+      className={cn('group flex flex-col items-center leading-none', tone === 'light' ? 'text-[#f6ecdc]' : 'text-maroon-deep', className)}
+    >
+      <span className="font-serif text-[25px] font-medium tracking-[0.34em] [margin-right:-0.34em]">RESHAM</span>
+      {tagline && (
+        <span className={cn('mt-1 flex items-center gap-2 font-serif text-[11px] italic tracking-wide', tone === 'light' ? 'text-gold' : 'text-gold')}>
+          <span className="h-px w-4 bg-current opacity-60" aria-hidden />
+          handwoven silks · Dhaka
+          <span className="h-px w-4 bg-current opacity-60" aria-hidden />
+        </span>
+      )}
     </Link>
   );
 }

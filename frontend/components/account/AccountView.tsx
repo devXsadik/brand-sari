@@ -51,13 +51,13 @@ export function AccountView() {
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
         <div className="hidden lg:block">
           <p className="font-accent text-xl italic text-crimson">Welcome to the atelier</p>
-          <h1 className="mt-2 font-heading text-h1 font-semibold leading-[0.95] tracking-tight">
+          <h1 className="mt-2 font-heading text-h1 font-medium leading-[0.95] tracking-tight">
             Your silks, <span className="text-accent-grad">remembered.</span>
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted">Track orders, keep addresses for one-tap checkout, and carry your bag and wishlist across every device.</p>
         </div>
         <div>
-          <h1 className="mb-8 text-center font-heading text-3xl font-semibold lg:hidden">Your account</h1>
+          <h1 className="mb-8 text-center font-serif text-4xl font-medium lg:hidden">Your account</h1>
           <AuthForms onDone={() => !next && toast({ title: 'Welcome back to RESHAM' })} />
         </div>
       </div>
@@ -77,7 +77,7 @@ export function AccountView() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-accent text-lg italic text-crimson">Your account</p>
-          <h1 className="mt-1 font-heading text-h2 font-semibold tracking-tight">
+          <h1 className="mt-1 font-serif text-h2 font-medium">
             Hello, <span className="text-accent-grad">{user.name.split(' ')[0]}.</span>
           </h1>
           <p className="mt-1 text-sm text-muted">{user.email}</p>

@@ -36,7 +36,7 @@ export function SwatchPicker({
           >
             <span
               className={cn(
-                'block h-14 w-14 rounded-full bg-[length:44px] shadow-[inset_0_0_0_1px_rgba(0,0,0,.08),0_8px_16px_-8px_rgba(0,0,0,.35)] transition-all duration-300 ease-silk group-hover:-translate-y-1 sm:h-[60px] sm:w-[60px]',
+                'block h-14 w-14 rounded-full bg-[length:44px] saturate-[0.8] group-hover:saturate-100 shadow-[inset_0_0_0_1px_rgba(0,0,0,.08),0_8px_16px_-8px_rgba(0,0,0,.35)] transition-all duration-300 ease-silk group-hover:-translate-y-1 sm:h-[60px] sm:w-[60px]',
                 on && 'ring-[3px] ring-gold ring-offset-[3px] ring-offset-bg',
               )}
               style={{ backgroundImage: `url("${p.fabricTexture}")` }}

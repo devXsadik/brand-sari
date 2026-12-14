@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { ElementType, ReactNode } from 'react';
 
-/** Two-tone heading: lead words in ink, last words in crimson→gold gradient. */
+/** Two-tone heading: lead words in ink, last words in maroon serif italic. */
 export function SectionHeading({
   lead,
   accent,
@@ -20,7 +20,7 @@ export function SectionHeading({
   return (
     <div className={className}>
       {overline && <p className="overline mb-4">{overline}</p>}
-      <Tag id={id} className="text-h2 font-semibold text-ink/85">
+      <Tag id={id} className="text-h2 font-medium text-ink">
         {lead} <span className="text-accent-grad">{accent}</span>
       </Tag>
     </div>

@@ -44,7 +44,7 @@ export default async function LookPage({ params }: { params: { slug: string } })
       <div className="grid gap-8 lg:grid-cols-[1fr_440px]">
         <div className="relative min-h-[520px] overflow-hidden rounded-card-lg bg-[radial-gradient(90%_70%_at_50%_30%,#fbe9d0,#f3eee8_70%)] lg:min-h-[720px]">
           <p className="absolute left-6 top-6 z-10 font-accent text-lg italic text-crimson">The look</p>
-          <h1 className="absolute left-6 top-12 z-10 font-display text-[clamp(56px,8vw,120px)] uppercase leading-none text-maroon/90">{look.name}</h1>
+          <h1 className="absolute left-6 top-12 z-10 font-serif text-[clamp(56px,8vw,120px)] font-medium italic leading-none text-maroon/90">{look.name}</h1>
           <Media src={look.modelImage} alt={`Model wearing ${look.name}`} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-contain object-bottom pt-24" />
         </div>
         <div className="lg:sticky lg:top-28 lg:self-start">

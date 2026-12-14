@@ -78,7 +78,7 @@ export function ShopView() {
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="overline">The atelier</p>
-          <h1 className="mt-2 font-heading text-h2 font-semibold tracking-tight">
+          <h1 className="mt-2 font-serif text-h2 font-medium">
             Every silk, <span className="text-accent-grad">in one room.</span>
           </h1>
           <p className="mt-3 text-muted" aria-live="polite">

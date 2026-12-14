@@ -4,17 +4,18 @@
 
 :root {
   /* RGB triplets so Tailwind alpha modifiers work: bg-maroon/80 */
-  --c-bg: 247 247 250; /* #f7f7fa */
-  --c-ink: 43 43 53; /* #2b2b35 */
-  --c-muted: 110 110 124;
+  --c-bg: 250 247 242; /* #faf7f2 ivory */
+  --c-ink: 33 25 23; /* #211917 warm ink */
+  --c-muted: 116 104 96;
   --c-maroon: 107 15 26; /* #6b0f1a */
   --c-maroon-2: 140 28 43; /* #8c1c2b */
   --c-maroon-deep: 58 6 14;
-  --c-gold: 233 185 73; /* #e9b949 */
-  --c-crimson: 200 16 46; /* #c8102e */
+  --c-gold: 201 162 85; /* #c9a255 antique gold */
+  --c-crimson: 140 22 38; /* #8c1626 garnet */
 
   --nav-h: 64px;
-  --marquee-h: 40px;
+  --marquee-h: 0px; /* the ticker moved to the top announcement bar */
+  --announce-h: 34px;
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -35,16 +36,30 @@
   }
   body {
     @apply bg-bg font-body text-ink antialiased;
-    padding-bottom: var(--marquee-h);
-    /* subtle vignette */
-    background-image: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.9) 0%, rgb(var(--c-bg)) 55%, rgb(236 234 242) 100%);
+    background-image: radial-gradient(120% 80% at 50% 0%, rgb(255 253 249) 0%, rgb(var(--c-bg)) 55%, rgb(243 237 228) 100%);
     background-attachment: fixed;
+  }
+  /* film grain: a whisper of paper texture over every flat colour */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1,
   h2,
   h3,
   h4 {
     @apply font-heading font-semibold;
+  }
+  h1,
+  h2,
+  .text-h1,
+  .text-h2 {
+    font-family: var(--font-serif), Georgia, serif;
   }
   ::selection {
     background: rgb(var(--c-gold) / 0.45);
@@ -61,19 +76,28 @@
   .container-x {
     @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
+  /* the accent word: maroon serif italic (was a crimson→gold gradient) */
   .text-accent-grad {
-    background-image: linear-gradient(100deg, rgb(var(--c-crimson)) 5%, #e2533a 45%, rgb(var(--c-gold)) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    /* avoid clipping descenders/italic overhang */
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: rgb(var(--c-maroon-2));
     padding: 0 0.04em 0.08em 0;
   }
   .overline {
-    @apply font-heading text-[11px] font-semibold uppercase tracking-[0.28em] text-muted;
+    @apply font-body text-[11px] font-medium uppercase tracking-[0.32em] text-muted;
+  }
+  /* hairline rule with a centred diamond, for section openers */
+  .rule-diamond {
+    @apply flex items-center gap-3 text-gold;
+  }
+  .rule-diamond::before,
+  .rule-diamond::after {
+    content: '';
+    @apply h-px flex-1 bg-current opacity-40;
   }
   .glass {
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.55));
+    background: linear-gradient(160deg, rgb(255 253 249 / 0.86), rgb(255 251 245 / 0.66));
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid rgb(255 255 255 / 0.7);
@@ -117,4 +141,9 @@ html[data-intro='seen'] [data-curtain-root] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* the .overline label shares its name with Tailwind's text-decoration utility */
+.overline {
+  text-decoration-line: none !important;
 }

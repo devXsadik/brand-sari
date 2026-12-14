@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import { Sparkles } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useLooks } from '@/lib/queries';
 import { useUi } from '@/store/ui';
@@ -54,37 +53,41 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} id="home" aria-labelledby="hero-title" className="relative overflow-clip pt-28 sm:pt-32">
+    <section ref={root} id="home" aria-labelledby="hero-title" className="relative overflow-clip pt-32 sm:pt-36">
       <div className="container-x grid items-center gap-10 pb-16 lg:min-h-[calc(100svh-var(--marquee-h))] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-10">
         <div className="relative z-10 max-w-[640px]">
-          <p data-hero-fade className="overline mb-6 flex items-center gap-2">
-            <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden /> Styled head to toe
+          <p data-hero-fade className="overline mb-8 flex items-center gap-4">
+            <span className="h-px w-10 bg-gold" aria-hidden /> Handwoven in Bangladesh
           </p>
-          <h1 id="hero-title" className="text-h1 font-semibold text-ink/90">
+          <h1 id="hero-title" className="text-h1 font-medium text-ink/90">
             <SplitWords text="Silk, woven slow. Worn like" />
-            <SplitWords text="heritage." wordClassName="text-accent-grad font-accent italic font-medium" />
+            <SplitWords text="heritage." wordClassName="text-accent-grad" />
           </h1>
-          <p data-hero-fade className="mt-7 max-w-[480px] text-[17px] leading-relaxed text-muted">
+          <p data-hero-fade className="mt-8 max-w-[440px] text-[16px] leading-[1.75] text-muted">
             Jamdani, Rajshahi silk, Katan and Benarasi, handwoven across Bangladesh and styled in our Dhaka atelier, blouse to bangles.
           </p>
-          <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
+          <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-6">
             <Button size="lg" arrow onClick={() => scrollToSection('pick-a-silk')}>
               Explore the collection
             </Button>
-            <Button size="lg" variant="ghost" onClick={() => scrollToSection('try-the-look')}>
+            <button
+              type="button"
+              onClick={() => scrollToSection('try-the-look')}
+              className="border-b border-ink/30 pb-1 text-[11.5px] font-medium uppercase tracking-[0.2em] text-ink transition hover:border-maroon hover:text-maroon"
+            >
               Try the look
-            </Button>
+            </button>
           </div>
-          <dl data-hero-fade className="mt-12 grid max-w-[460px] grid-cols-3 gap-6 border-t border-ink/10 pt-6">
+          <dl data-hero-fade className="mt-14 grid max-w-[440px] grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 pt-6">
             {[
               ['6', 'heritage weaves'],
               ['42', 'master weavers'],
               ['8', 'looks, styled'],
             ].map(([n, l]) => (
-              <div key={l}>
+              <div key={l} className="px-5 first:pl-0">
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-heading text-3xl font-semibold text-ink">{n}</dd>
-                <dd className="text-xs text-muted">{l}</dd>
+                <dd className="font-serif text-[40px] font-medium leading-none text-maroon">{n}</dd>
+                <dd className="mt-2 text-[10.5px] uppercase tracking-[0.18em] text-muted">{l}</dd>
               </div>
             ))}
           </dl>
@@ -95,9 +98,10 @@ export function Hero() {
           <div
             data-hero-arch
             data-depth="0.4"
-            className="absolute inset-x-[8%] bottom-[4%] top-0 overflow-hidden rounded-b-[32px] rounded-t-full bg-[radial-gradient(120%_80%_at_50%_10%,#a3192d_0%,#6b0f1a_55%,#3a060e_100%)] shadow-lift"
+            className="absolute inset-x-[8%] bottom-[4%] top-0 overflow-hidden rounded-b-[6px] rounded-t-full bg-[radial-gradient(120%_80%_at_50%_10%,#8e1a2a_0%,#5c0d17_55%,#2c050b_100%)] shadow-lift"
           >
-            <div className="absolute inset-3 rounded-b-[24px] rounded-t-full border border-gold/30" />
+            <div className="absolute inset-3 rounded-b-[3px] rounded-t-full border border-gold/35" />
+            <div className="absolute inset-[22px] rounded-b-[2px] rounded-t-full border border-gold/15" />
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
             <div className="absolute left-1/2 top-[12%] h-[45%] w-[70%] -translate-x-1/2 rounded-full bg-[#ffcf8a]/25 blur-3xl" />
           </div>
@@ -123,14 +127,14 @@ export function Hero() {
 
           {featured && (
             <>
-              <div data-hero-tag data-depth="2.4" className="glass absolute left-0 top-[18%] z-30 hidden rounded-2xl px-4 py-3 sm:block">
-                <p className="overline !text-[9px]">{featured.fabric}</p>
-                <p className="font-heading text-sm font-semibold">{featured.name}</p>
-                <p className="font-heading text-sm text-crimson">{formatBDT(featured.price)}</p>
+              <div data-hero-tag data-depth="2.4" className="glass absolute left-0 top-[18%] z-30 hidden rounded-[4px] px-5 py-4 sm:block">
+                <p className="overline !text-[9px] !tracking-[0.26em]">{featured.fabric}</p>
+                <p className="mt-1.5 font-serif text-[22px] font-medium leading-none">{featured.name}</p>
+                <p className="mt-2 text-[13px] tabular-nums text-muted">{formatBDT(featured.price)}</p>
               </div>
-              <div data-hero-tag data-depth="3" className="glass absolute bottom-[14%] right-0 z-30 flex items-center gap-2 rounded-full px-4 py-2.5">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-crimson" />
-                <span className="font-heading text-xs font-semibold">Handwoven · 8 weeks on the loom</span>
+              <div data-hero-tag data-depth="3" className="glass absolute bottom-[14%] right-0 z-30 flex items-center gap-3 rounded-[4px] px-4 py-3">
+                <span className="h-px w-6 bg-gold" />
+                <span className="font-serif text-[15px] italic">Eight weeks on the loom</span>
               </div>
             </>
           )}

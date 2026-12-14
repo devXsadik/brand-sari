@@ -14,7 +14,7 @@ const MAX_TILT = 10;
 /** Font size for the giant condensed name so long names still fit the card. */
 function nameSize(name: string) {
   const longest = Math.max(...name.split(' ').map((w) => w.length));
-  return `clamp(52px, ${Math.min(32, 158 / Math.max(longest, 4))}cqw, 150px)`;
+  return `clamp(30px, ${Math.min(15, 84 / Math.max(longest, 4))}cqw, 72px)`;
 }
 
 export function SilkCard({
@@ -59,7 +59,7 @@ export function SilkCard({
     toast({ title: `${product.name} added`, body: `${product.fabric} · ${formatBDT(product.price)}`, image: product.images[0] });
   };
 
-  const words = product.name.toUpperCase().split(' ');
+  const words = product.name.split(' ');
 
   return (
     <div data-silk-card data-silk-idx={index} className="h-full w-full [perspective:900px]">
@@ -71,7 +71,8 @@ export function SilkCard({
           onPointerMove={onMove}
           onPointerLeave={reset}
           className="relative h-full w-full overflow-hidden rounded-card-lg shadow-[0_40px_70px_-30px_rgba(0,0,0,.45)] [container-type:inline-size] [transform-style:preserve-3d] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transition:transform_.5s_cubic-bezier(.22,1,.36,1)] hover:[transition:transform_.12s_linear]"
-          style={{ backgroundColor: product.cardColor ?? '#c8102e' }}
+          // the card colour, toned down toward a deep umber so a row of cards reads as one palette
+          style={{ backgroundColor: `color-mix(in oklab, ${product.cardColor ?? '#8c1626'} 62%, #2a140e)` }}
         >
           {/* light falloff */}
           <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(255,255,255,.22),transparent_60%)]" />
@@ -79,7 +80,7 @@ export function SilkCard({
           {/* giant name behind the model */}
           <p
             aria-hidden
-            className="absolute inset-x-0 top-[7%] select-none px-[6%] text-center font-display uppercase leading-[0.84] tracking-[-0.01em] text-white"
+            className="absolute inset-x-0 top-[8%] select-none px-[6%] text-center font-serif font-medium italic leading-[0.86] tracking-[-0.01em] text-[#f6ecdc]/90"
             style={{ fontSize: nameSize(product.name) }}
           >
             {words.map((w, i) => (
@@ -89,12 +90,12 @@ export function SilkCard({
             ))}
           </p>
 
-          <span className="absolute left-4 top-4 z-10 rounded-full bg-black/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
+          <span className="absolute inset-x-0 top-4 z-10 text-center text-[9.5px] font-medium uppercase tracking-[0.3em] text-[#f6ecdc]/70">
             {product.fabric}
           </span>
 
           {/* model cut-out */}
-          <div data-silk-model className="absolute inset-x-0 bottom-0 top-[16%] [transform:translateZ(40px)]">
+          <div data-silk-model className="absolute inset-x-0 bottom-0 top-[30%] [transform:translateZ(40px)]">
             {product.cutoutImage && (
               <Media
                 src={product.cutoutImage}
@@ -118,7 +119,7 @@ export function SilkCard({
           <div className="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between [transform:translateZ(60px)]">
             <div className="text-white">
               <p className="font-accent text-[13px] italic opacity-80">{product.category?.name}</p>
-              <p className="font-heading text-xl font-semibold tabular-nums">{formatBDT(product.price)}</p>
+              <p className="mt-0.5 text-[15px] tabular-nums tracking-wide">{formatBDT(product.price)}</p>
             </div>
             <button
               type="button"
@@ -126,7 +127,7 @@ export function SilkCard({
               onClick={onAdd}
               tabIndex={active ? 0 : -1}
               aria-label={`Add ${product.name} to bag`}
-              className="grid h-12 w-12 place-items-center rounded-full bg-ink text-white shadow-lg transition-all duration-300 hover:rotate-90 hover:scale-110 hover:bg-black active:scale-90"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#f6ecdc]/40 text-[#f6ecdc] backdrop-blur-sm transition-all duration-300 hover:rotate-90 hover:border-transparent hover:bg-[#f6ecdc] hover:text-maroon-deep active:scale-90"
             >
               <Plus className="h-5 w-5" />
             </button>

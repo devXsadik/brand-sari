@@ -18,7 +18,7 @@ export default function CartPage() {
 
   return (
     <div className="container-x pb-32 pt-28 sm:pt-32">
-      <h1 className="font-heading text-h2 font-semibold tracking-tight">
+      <h1 className="font-serif text-h2 font-medium">
         Your <span className="text-accent-grad">bag.</span>
       </h1>
       {lines.length === 0 ? (

@@ -19,22 +19,23 @@ const config: Config = {
       fontFamily: {
         heading: ['var(--font-heading)', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
-        accent: ['var(--font-accent)', 'Georgia', 'serif'],
-        display: ['var(--font-display)', 'Impact', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        accent: ['var(--font-serif)', 'Georgia', 'serif'],
+        display: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       fontSize: {
-        h1: ['clamp(44px, 6.4vw, 96px)', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
-        h2: ['clamp(40px, 5vw, 72px)', { lineHeight: '1', letterSpacing: '-0.03em' }],
+        h1: ['clamp(54px, 7.2vw, 116px)', { lineHeight: '0.94', letterSpacing: '-0.02em' }],
+        h2: ['clamp(44px, 5.4vw, 84px)', { lineHeight: '0.98', letterSpacing: '-0.015em' }],
       },
-      borderRadius: { card: '24px', 'card-lg': '28px' },
+      borderRadius: { card: '14px', 'card-lg': '18px' },
       boxShadow: {
-        soft: '0 30px 60px -20px rgb(43 43 53 / 0.18), 0 12px 24px -12px rgb(43 43 53 / 0.12)',
-        lift: '0 50px 90px -30px rgb(107 15 26 / 0.35)',
-        glass: '0 20px 50px -20px rgb(43 43 53 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.6)',
+        soft: '0 24px 48px -28px rgb(40 22 16 / 0.22), 0 2px 6px -2px rgb(40 22 16 / 0.06)',
+        lift: '0 40px 80px -36px rgb(58 6 14 / 0.35)',
+        glass: '0 18px 40px -24px rgb(40 22 16 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.7)',
       },
       backgroundImage: {
         'maroon-grad': 'linear-gradient(120deg, rgb(var(--c-maroon)) 0%, rgb(var(--c-maroon-2)) 100%)',
-        'accent-grad': 'linear-gradient(100deg, rgb(var(--c-crimson)) 10%, rgb(var(--c-gold)) 95%)',
+        'accent-grad': 'linear-gradient(100deg, rgb(var(--c-maroon)) 10%, rgb(var(--c-maroon-2)) 95%)',
       },
       transitionTimingFunction: { silk: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       keyframes: {

@@ -10,6 +10,8 @@ import { TheMuse } from '@/components/sections/TheMuse';
 import { StoryViewer } from '@/components/sections/StoryViewer';
 import { Bridal } from '@/components/sections/Bridal';
 import { TheWeave } from '@/components/sections/TheWeave';
+import { TheLooms } from '@/components/sections/TheLooms';
+import { KindWords } from '@/components/sections/KindWords';
 
 export const revalidate = 60;
 
@@ -34,9 +36,11 @@ export default async function HomePage() {
       <Hero />
       <TryTheLook />
       <PickASilk />
+      <TheLooms />
       <TheRack />
       <TheMuse />
       <Bridal />
+      <KindWords />
       <TheWeave />
       <StoryViewer />
     </HydrationBoundary>

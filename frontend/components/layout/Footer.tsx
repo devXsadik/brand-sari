@@ -48,12 +48,12 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-0 overflow-clip rounded-t-[36px] bg-maroon-grad text-white/75 sm:rounded-t-[48px]">
+    <footer className="relative mt-0 overflow-clip bg-maroon-deep text-white/75">
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-gold/10 blur-[100px]" />
 
       <div className="container-x relative grid gap-12 pb-10 pt-16 sm:pt-20 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1.3fr] lg:gap-10">
         <div>
-          <Logo />
+          <Logo className="!items-start" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">
             RESHAM began with one Tangail loom and a grandmother&apos;s trunk of saris. Today forty-two master weavers across Bangladesh make every piece we sell, one saree at a time.
           </p>
@@ -108,7 +108,7 @@ export function Footer() {
       </div>
 
       {/* giant wordmark */}
-      <div aria-hidden className="pointer-events-none select-none px-2 text-center font-display text-[clamp(90px,24vw,380px)] uppercase leading-[0.78] tracking-tight text-white/[0.06]">
+      <div aria-hidden className="pointer-events-none select-none px-2 text-center font-serif text-[clamp(64px,16vw,260px)] font-medium uppercase leading-[0.85] tracking-[0.06em] text-white/[0.05]">
         Resham
       </div>
 

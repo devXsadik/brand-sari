@@ -70,7 +70,7 @@ function Film({ film, active, onOpen }: { film: MuseMedia | null; active: boolea
   }, [active, reduce]);
 
   return (
-    <div className="group relative aspect-[4/5] overflow-hidden rounded-[32px] bg-maroon-deep shadow-lift sm:aspect-video lg:aspect-auto lg:h-full">
+    <div className="group relative aspect-[4/5] overflow-hidden rounded-[6px] bg-maroon-deep shadow-lift sm:aspect-video lg:aspect-auto lg:h-full">
       {film?.type === 'VIDEO' ? (
         <video
           ref={video}
@@ -100,8 +100,8 @@ function Film({ film, active, onOpen }: { film: MuseMedia | null; active: boolea
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgba(0,0,0,.55))]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
 
-      <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/30 px-3 py-1.5 font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-white backdrop-blur">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson" /> The Muse · five drapes
+      <span className="absolute left-5 top-5 flex items-center gap-2 rounded-[3px] bg-black/30 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em] text-white backdrop-blur">
+        <span className="h-px w-5 bg-gold" /> The Muse · five drapes
       </span>
 
       <button
@@ -193,11 +193,12 @@ function PhotoStrip({
             aria-hidden={k >= items.length || undefined}
             aria-label={`Open story: ${m.alt ?? 'drape'}`}
             className={cn(
-              'group relative shrink-0 overflow-hidden rounded-[22px] bg-maroon/20',
+              'group relative shrink-0 overflow-hidden rounded-[6px] bg-maroon/20',
               axis === 'y' ? 'aspect-[3/4] w-full' : 'aspect-[3/4] h-full',
             )}
           >
-            <Media src={m.url} alt={m.alt ?? ''} fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover transition-transform duration-700 ease-silk group-hover:scale-110" />
+            <Media src={m.url} alt={m.alt ?? ''} fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover saturate-[0.72] transition-[transform,filter] duration-700 ease-silk group-hover:scale-110 group-hover:saturate-100" />
+            <span aria-hidden className="pointer-events-none absolute inset-0 bg-[#2a140e]/20 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" />
             <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/60 to-transparent p-3 text-left font-heading text-xs font-semibold text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
               {m.alt}
             </span>

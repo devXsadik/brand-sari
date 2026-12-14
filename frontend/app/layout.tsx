@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Anton, Inter, Inter_Tight, Playfair_Display } from 'next/font/google';
+import { Cormorant_Garamond, Inter, Inter_Tight } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers/Providers';
 import { PillNavbar } from '@/components/layout/PillNavbar';
-import { Marquee } from '@/components/layout/Marquee';
+import { Announcement } from '@/components/layout/Marquee';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/layout/CartDrawer';
 import { WishlistDrawer } from '@/components/layout/WishlistDrawer';
@@ -13,8 +13,8 @@ import { Toaster } from '@/components/ui/Toast';
 
 const heading = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-heading', display: 'swap' });
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const accent = Playfair_Display({ subsets: ['latin'], style: ['italic'], weight: ['400', '500'], variable: '--font-accent', display: 'swap' });
-const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' });
+// editorial serif for display type, italics and the wordmark
+const serif = Cormorant_Garamond({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['400', '500', '600'], variable: '--font-serif', display: 'swap' });
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#6b0f1a',
+  themeColor: '#faf7f2',
   width: 'device-width',
   initialScale: 1,
 };
@@ -37,7 +37,7 @@ const introGate = `try{if(sessionStorage.getItem('${INTRO_KEY}'))document.docume
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} ${accent.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${heading.variable} ${body.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introGate }} />
         {/* ৳ glyph only (text= subset, ~2KB) — Inter has no Bengali taka sign */}
@@ -50,10 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to content
           </a>
           <CurtainIntro />
+          <Announcement />
           <PillNavbar />
           <main id="main">{children}</main>
           <Footer />
-          <Marquee />
           <CartDrawer />
           <WishlistDrawer />
           <Toaster />

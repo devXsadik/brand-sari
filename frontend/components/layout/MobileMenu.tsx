@@ -31,14 +31,14 @@ export function MobileMenu({ onNavigate }: { onNavigate: (id: string) => boolean
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[90] flex flex-col overflow-hidden bg-maroon-grad text-white lg:hidden"
-          initial={{ clipPath: 'circle(0% at calc(100% - 40px) 44px)' }}
-          animate={{ clipPath: 'circle(150% at calc(100% - 40px) 44px)' }}
-          exit={{ clipPath: 'circle(0% at calc(100% - 40px) 44px)' }}
+          className="fixed inset-0 z-[90] flex flex-col overflow-hidden bg-maroon-grad text-white xl:hidden"
+          initial={{ clipPath: 'circle(0% at 40px 60px)' }}
+          animate={{ clipPath: 'circle(150% at 40px 60px)' }}
+          exit={{ clipPath: 'circle(0% at 40px 60px)' }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex h-[84px] items-center justify-between px-6">
-            <Logo />
+            <Logo className="!items-start" />
             <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10" aria-label="Close menu" autoFocus>
               <X className="h-5 w-5" />
             </button>

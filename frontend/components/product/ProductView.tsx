@@ -86,7 +86,7 @@ export function ProductView({ slug }: { slug: string }) {
               {p.fabric ?? typeLabel[p.type]}
               {p.isBridal && <span className="ml-2 rounded-full bg-maroon px-2 py-0.5 text-[10px] text-gold">Bridal</span>}
             </p>
-            <h1 className="mt-2 font-heading text-[clamp(34px,4vw,54px)] font-semibold leading-[1.02] tracking-tight">{p.name}</h1>
+            <h1 className="mt-2 font-serif text-[clamp(40px,4.4vw,62px)] font-medium leading-[1] tracking-[-0.01em]">{p.name}</h1>
             <div className="mt-4 flex items-center gap-3">
               <Price value={p.price} compare={p.comparePrice} className="text-[28px]" />
               {p.comparePrice && p.comparePrice > p.price && (
@@ -171,7 +171,7 @@ export function ProductView({ slug }: { slug: string }) {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="font-accent text-lg italic text-gold">Styled in “{look.name}”</p>
-                <h2 id="ctl-title" className="mt-1 font-heading text-h2 font-semibold tracking-tight">
+                <h2 id="ctl-title" className="mt-1 font-serif text-h2 font-medium">
                   Complete the <span className="text-gold">look.</span>
                 </h2>
               </div>
@@ -202,7 +202,7 @@ export function ProductView({ slug }: { slug: string }) {
 
       {related.length > 0 && (
         <section aria-labelledby="rel-title" className="container-x mt-24">
-          <h2 id="rel-title" className="font-heading text-h2 font-semibold tracking-tight">
+          <h2 id="rel-title" className="font-serif text-h2 font-medium">
             You may also <span className="text-accent-grad">love.</span>
           </h2>
           <ul className="no-scrollbar -mx-5 mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">

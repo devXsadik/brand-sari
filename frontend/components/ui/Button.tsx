@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -7,23 +7,23 @@ type Variant = 'crimson' | 'gold' | 'ghost' | 'dark' | 'light';
 type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
-  crimson: 'bg-crimson text-white shadow-[0_14px_30px_-12px_rgb(200_16_46/0.7)] hover:bg-[#b00d27]',
-  gold: 'bg-gold text-maroon-deep shadow-[0_14px_30px_-12px_rgb(233_185_73/0.8)] hover:bg-[#f0c45c]',
-  dark: 'bg-ink text-white hover:bg-black',
-  light: 'bg-white text-ink shadow-soft hover:bg-white/90',
-  ghost: 'border border-ink/15 bg-white/40 text-ink backdrop-blur hover:border-ink/30 hover:bg-white/70',
+  crimson: 'bg-maroon text-[#f8efe2] hover:bg-maroon-deep',
+  gold: 'bg-gold text-maroon-deep hover:bg-[#d6b066]',
+  dark: 'bg-ink text-[#f8efe2] hover:bg-black',
+  light: 'bg-[#fffdf9] text-ink hover:bg-white',
+  ghost: 'border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-[#f8efe2]',
 };
 const sizes: Record<Size, string> = {
-  sm: 'h-9 pl-4 pr-1.5 text-[13px] gap-2',
-  md: 'h-12 pl-6 pr-2 text-sm gap-3',
-  lg: 'h-14 pl-7 pr-2 text-[15px] gap-4',
+  sm: 'h-9 gap-2 px-4 text-[10.5px]',
+  md: 'h-12 gap-3 px-6 text-[11px]',
+  lg: 'h-14 gap-3 px-8 text-[11.5px]',
 };
-const plain: Record<Size, string> = { sm: 'h-9 gap-1.5 px-4 text-[13px]', md: 'h-12 gap-2 px-6 text-sm', lg: 'h-14 gap-2.5 px-8 text-[15px]' };
+const plain: Record<Size, string> = { sm: 'h-9 gap-1.5 px-4 text-[10.5px]', md: 'h-12 gap-2 px-6 text-[11px]', lg: 'h-14 gap-2.5 px-8 text-[11.5px]' };
 
 interface Common {
   variant?: Variant;
   size?: Size;
-  /** round arrow chip at the end (the "Visit the Store" look) */
+  /** a slim arrow at the end that slides on hover */
   arrow?: boolean;
   icon?: ReactNode;
   className?: string;
@@ -31,19 +31,20 @@ interface Common {
 }
 
 const base =
-  'group/btn relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-full font-heading font-semibold tracking-[-0.01em] transition-[transform,background-color,box-shadow] duration-300 ease-silk active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50';
+  'group/btn relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-[3px] font-body font-medium uppercase tracking-[0.2em] transition-[transform,background-color,border-color,color] duration-300 ease-silk active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
 
 function Inner({ arrow, icon, children, variant = 'crimson', size = 'md' }: Common) {
-  const chip = variant === 'crimson' ? 'bg-white/20' : variant === 'gold' ? 'bg-maroon/15' : variant === 'dark' ? 'bg-white/15' : 'bg-ink/10';
-  const dim = size === 'sm' ? 'h-6 w-6' : size === 'md' ? 'h-9 w-9' : 'h-10 w-10';
+  void variant;
   return (
     <>
       {icon}
       <span>{children}</span>
       {arrow && (
-        <span className={cn('grid place-items-center rounded-full transition-transform duration-300 ease-silk group-hover/btn:rotate-45', chip, dim)}>
-          <ArrowUpRight className={size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden />
-        </span>
+        <ArrowRight
+          className={cn('transition-transform duration-300 ease-silk group-hover/btn:translate-x-1', size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4')}
+          strokeWidth={1.5}
+          aria-hidden
+        />
       )}
     </>
   );

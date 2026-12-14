@@ -13,7 +13,7 @@ cd backend
 cp .env.example .env            # first time only
 npm install
 npm run db:up                   # docker compose up -d
-npx prisma migrate dev          # creates tables
+npx prisma migrate deploy       # creates / updates tables (restart the API after a new migration)
 npm run db:seed                 # 33 products, 8 looks, 8 stories, admin user
 npm run dev                     # → http://localhost:4000/api/v1
 
@@ -37,6 +37,29 @@ The curtain intro plays once per browser session. To see it again, clear session
 
 `/products` query: `category, type, fabric, color, tag, q, bridal, hasCutout, hasTexture, minPrice, maxPrice, sort (featured|newest|price-asc|price-desc), page, limit`.
 Every response is `{ success, data, message }` (+ `meta` for paginated lists).
+
+Also public: `GET /products/filters` (shop filter options) · `GET /products/:slug/related` · `POST /orders/quote` (prices a bag on the server).
+
+## Shop API (`/api/v1`)
+
+Every non-GET request must send the header `x-resham-client: web` (a CSRF guard; the frontend's axios client does this). SSLCommerz callbacks are exempt.
+
+| Area | Endpoints |
+| --- | --- |
+| Auth (20 req / 15 min) | `POST /auth/register · /auth/login · /auth/refresh · /auth/logout` · `GET`/`PATCH /auth/me` |
+| Addresses (signed in) | `GET`/`POST /account/addresses` · `PATCH`/`DELETE /account/addresses/:id` |
+| Cart (signed in) | `GET`/`POST`/`PUT`/`DELETE /cart` · `POST /cart/merge` · `PATCH`/`DELETE /cart/:id` |
+| Wishlist (signed in) | `GET`/`POST`/`PUT /wishlist` · `DELETE /wishlist/:productId` |
+| Orders (15 req / 10 min) | `POST /orders` (guest or signed in) · `GET /orders/my` · `GET /orders/:id` (owner, admin, or `?key=` access key) |
+| Payments | `POST /payments/sslcommerz/init` · `POST /payments/sslcommerz/success · fail · cancel · ipn` |
+
+- **Sessions:** JWT access and refresh tokens in httpOnly cookies. Logging out signs the account out on every device.
+- **Prices:** `POST /orders` re-prices everything on the server (look bundles, the 10% weave discount, delivery ৳80 Dhaka / ৳150 elsewhere) and checks stock. Client prices are never trusted.
+- **Stock:** cash-on-delivery orders take stock when placed; online orders take it once the payment is validated.
+- **Payment test mode:** with `SSLCOMMERZ_STORE_ID`/`SSLCOMMERZ_STORE_PASSWORD` empty (and not in production), checkout uses a local mock gateway page with Pay / Fail / Cancel buttons. Add sandbox credentials to use the real SSLCommerz sandbox.
+- **Email:** with `SMTP_HOST` empty, order emails are printed to the API log (`✉ [dev mail]`) instead of sent.
+
+New backend env vars: `API_URL` (public API origin, used for payment callbacks), `COOKIE_SAMESITE` (`lax` by default; `none` when the API and site are on different domains, which also needs HTTPS), and `SMTP_*`. `JWT_*` secrets must be at least 32 characters.
 
 ## Images
 
